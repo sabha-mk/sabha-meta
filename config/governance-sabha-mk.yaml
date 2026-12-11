@@ -74,3 +74,5 @@ policy:
 project_board:
   enabled: true
   name: "Sabha"
+  number: 1
+  url: https://github.com/orgs/sabha-mk/projects/1
