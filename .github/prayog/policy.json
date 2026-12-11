@@ -234,6 +234,7 @@
       "path": ".github/",
       "decider_team": "owners",
       "deciders": [
+        "codemk47",
         "kmanoj845"
       ]
     }
@@ -243,6 +244,7 @@
       "path": "docs/outline/",
       "decider_team": "owners",
       "deciders": [
+        "codemk47",
         "kmanoj845"
       ]
     },
@@ -250,6 +252,7 @@
       "path": "docs/prd/",
       "decider_team": "owners",
       "deciders": [
+        "codemk47",
         "kmanoj845"
       ]
     },
@@ -257,6 +260,7 @@
       "path": ".github/workflows/",
       "decider_team": "owners",
       "deciders": [
+        "codemk47",
         "kmanoj845"
       ]
     },
@@ -264,6 +268,7 @@
       "path": "*",
       "decider_team": "owners",
       "deciders": [
+        "codemk47",
         "kmanoj845"
       ]
     }
@@ -272,6 +277,7 @@
     "prd": {
       "decider_team": "owners",
       "deciders": [
+        "codemk47",
         "kmanoj845"
       ],
       "attesters": [],
@@ -287,6 +293,7 @@
     "release": {
       "decider_team": "owners",
       "deciders": [
+        "codemk47",
         "kmanoj845"
       ],
       "attesters": [],
@@ -297,6 +304,7 @@
     "closure": {
       "decider_team": "owners",
       "deciders": [
+        "codemk47",
         "kmanoj845"
       ],
       "attesters": [],
@@ -310,6 +318,7 @@
     "harness": {
       "decider_team": "owners",
       "deciders": [
+        "codemk47",
         "kmanoj845"
       ],
       "attesters": [],
