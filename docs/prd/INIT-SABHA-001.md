@@ -64,7 +64,7 @@ Outcome for the actor: Dev Patel, who maintains the set, confirms room by room, 
 
 | REQ | CAP | Condition / event | Observable result | Evidence |
 |---|---|---|---|---|
-| REQ-01 | CAP-01 | Before launch, a maintainer puts a room name into the set | The name appears only if exactly one existing room mailbox backs it; a name with no mailbox, a mailbox already backing another name, or a name already in the set is refused with a message that says which of the three applies; if the company's mailbox list cannot be checked at that moment, the name is not added and the maintainer sees that the mailbox could not be checked right now, a different message from "no mailbox"; a person who is not a recognised maintainer cannot put a name into the set | unit |
+| REQ-01 | CAP-01 | Before launch, a maintainer puts a room name into the set | The name appears only if exactly one existing room mailbox backs it; a name with no mailbox, a mailbox already backing another name, or a name already in the set is refused with the message that applies — "No room mailbox exists for this name", "This mailbox already backs <room name>", or "This name is already in the set"; if the company's mailbox list cannot be checked at that moment, the name is not added and the maintainer sees "The mailbox could not be checked right now. Try again later", a different message from "No room mailbox exists for this name"; a person who is not a recognised maintainer cannot put a name into the set | unit |
 | REQ-02 | CAP-01 | A room's schedule is needed anywhere in the product | It is taken only from that room's mailbox; the set holds no booking or availability of its own | inspection |
 | REQ-03 | CAP-01 | A person tries to pick a name that is not in the set | It cannot be picked; only names in the set are offered | live |
 | REQ-04 | CAP-02 | An employee opens a place where rooms are picked | The employee sees the room names, each once, and no mailbox address; with no rooms in the set they see a message that no rooms are set up yet | live |
@@ -80,7 +80,7 @@ Outcome for the actor: Dev Patel, who maintains the set, confirms room by room, 
 |---|---|---|
 | JRN-01 | 1. Meera starts scheduling a meeting. 2. She is offered the room names in the set. 3. She picks one by name. | CAP-01, CAP-02 |
 | JRN-02 | 1. Arjun opens the place where rooms are listed. 2. He sees which named rooms exist, with no mailbox addresses. | CAP-02 |
-| JRN-03 | 1. Dev Patel establishes the initial set, each name with its one mailbox, and removes any wrongly added name. 2. Dev sees each mailbox address. 3. At launch and each week for 4 weeks Dev checks each room against the real room, marks it confirmed, reviews the counts and records the result. | CAP-01, CAP-02, CAP-03 |
+| JRN-03 | 1. Before launch, Dev Patel adds a room name and its mailbox to the set. 2. The product accepts it, or refuses it with the message that applies (REQ-01). 3. Dev sees the room's name and its mailbox address in the set. 4. If a name was added wrongly, Dev removes it (REQ-09). 5. At launch and each week for 4 weeks, Dev opens the weekly view and sees each room with its mailbox and the counts of rooms confirmed and not confirmed. 6. Dev checks each room against the real room and marks it confirmed, or marks it not matching. 7. Dev sees the updated counts, and the week shown as incomplete if any room could not be checked (REQ-08). 8. Dev records the week's result in the PM notes. | CAP-01, CAP-02, CAP-03 |
 
 ## negative-paths
 
