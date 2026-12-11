@@ -1,0 +1,8 @@
+apiVersion: launchpad/v1
+kind: Programme
+programme: Sabha
+programme_slug: sabha
+org: sabha-mk
+meta_repo: sabha-meta
+forge:
+  provider: github

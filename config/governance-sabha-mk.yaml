@@ -1,0 +1,76 @@
+apiVersion: launchpad/v1
+kind: GovernanceConfig
+
+# Day 1: meta repo only.
+# Add app repos incrementally (Day N) by adding repo blocks.
+org: sabha-mk
+
+stack_profiles:
+  meta-pm: Programme management meta repo
+  python-backend: Python / FastAPI microservice
+  nextjs-frontend: Next.js frontend or BFF
+
+# One team per decider of the pinned delivery contract (delivery_roles in the
+# harness config binds them); init-client creates each team (visible, as the
+# contract asks), adds its members and grants it write access on the repos that list it.
+teams:
+  - name: owners
+    description: "Signs: design-decider, housekeeping-decider, intent-decider, release-decider"
+    privacy: closed
+    members: ["kmanoj845"]
+
+repos:
+  sabha-meta:
+    stack: meta-pm
+    role: meta
+    teams: [owners]
+    visibility: private
+    description: "Meta repo of Sabha"
+    code: META
+
+  sabha-backend:
+    stack: python-backend
+    role: service
+    teams: [owners]
+    visibility: private
+    description: "Meeting-room booking and projection backend: room availability, bookings on the company Microsoft 365 room calendars, and the passcode issued for each room TV"
+    task_gate: reviewed
+    wave_signoff: none
+    code: BACKEND
+
+  sabha-frontend:
+    stack: nextjs-frontend
+    role: frontend
+    teams: [owners]
+    visibility: private
+    description: "Web portal: the day board, booking after a room is chosen, and the passcode shown on the room TV"
+    task_gate: reviewed
+    wave_signoff: none
+    code: FRONTEND
+
+# Governance the delivery contract declares (docs/SCHEMA.md lists each key,
+# its options and its default). The interview asked each one.
+agents: []
+autonomy:
+  sign:
+    '*': {'*': human}
+  review: {'*': agent}
+  verify: {'*': human}
+  accept: {'*': human}
+verifiers: none
+verify_independent: true
+item_ids: {initiative: 'INIT-{prog}-{nnn}', enhancement: 'ENH-{prog}-{nnn}', bug: 'BUG-{repo}-{issue}',
+  chore: 'CHR-{repo}-{issue}', incident-fix: 'INC-{repo}-{issue}', '*': '{KIND}-{prog}-{nnn}'}
+programme_code: SABHA
+decider_source: {type: generated}
+
+# Branch names for the contract's branch roles. The integration branch is the
+# GitHub default branch (GitHub loads the policy workflows from it). Branch
+# rules come from the contract's rulesets (launchpad apply-rulesets).
+policy:
+  integration_branch: develop
+  release_branch: main
+
+project_board:
+  enabled: true
+  name: "Sabha"

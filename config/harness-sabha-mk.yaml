@@ -1,0 +1,50 @@
+apiVersion: launchpad/v1
+kind: HarnessConfig
+org: sabha-mk
+
+# The delivery contract and its deciders come from prayog-skills at the pin;
+# each decider is bound to the team that signs for it.
+delivery_contract: sdd-delivery/v3
+# stable: release tags only; pre-release: rc tags and branches (work in progress).
+channel: pre-release
+delivery_roles:
+  intent-decider: owners
+  design-decider: owners
+  release-decider: owners
+  housekeeping-decider: owners
+
+profiles:
+  meta-pm:
+    skills:
+      - repo: prayog-skills
+        ref: v3.0.0-rc.8
+    skill_runtimes:
+      - .agents/skills
+      - .claude/skills
+
+  python-backend:
+    constitution:
+      repo: python-services-rules
+      ref: v0.5.12
+    skills:
+      - repo: prayog-skills
+        ref: v3.0.0-rc.8
+    skill_runtimes:
+      - .agents/skills
+      - .claude/skills
+
+  nextjs-frontend:
+    constitution:
+      repo: nextjs-bff-rules
+      ref: v0.1.6
+    skills:
+      - repo: prayog-skills
+        ref: v3.0.0-rc.8
+    skill_runtimes:
+      - .agents/skills
+      - .claude/skills
+
+repos:
+  sabha-meta: meta-pm
+  sabha-backend: python-backend
+  sabha-frontend: nextjs-frontend

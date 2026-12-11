@@ -1,0 +1,33 @@
+apiVersion: launchpad/v1
+kind: ServiceCatalog
+
+# Required — at least one service must be listed.
+# Day 1: only the meta repo is live.
+# Promote app repos from 'planned' to 'live' once they are scaffolded.
+org: sabha-mk
+
+services:
+  sabha-meta:
+    stack: meta-pm
+    description: Meta repo
+    status: live
+    teams: [owners]
+    links:
+      repo: https://github.com/sabha-mk/sabha-meta
+
+  sabha-backend:
+    stack: python-backend
+    description: "Meeting-room booking and projection backend: room availability, bookings on the company Microsoft 365 room calendars, and the passcode issued for each room TV"
+    status: live
+    teams: [owners]
+    links:
+      repo: https://github.com/sabha-mk/sabha-backend
+
+  sabha-frontend:
+    stack: nextjs-frontend
+    description: "Web portal: the day board, booking after a room is chosen, and the passcode shown on the room TV"
+    status: live
+    teams: [owners]
+    depends_on: [sabha-backend]
+    links:
+      repo: https://github.com/sabha-mk/sabha-frontend
