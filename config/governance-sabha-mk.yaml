@@ -24,7 +24,7 @@ repos:
     stack: meta-pm
     role: meta
     teams: [owners]
-    visibility: private
+    visibility: public
     description: "Meta repo of Sabha"
     code: META
 
@@ -32,7 +32,7 @@ repos:
     stack: python-backend
     role: service
     teams: [owners]
-    visibility: private
+    visibility: public
     description: "Meeting-room booking and projection backend: room availability, bookings on the company Microsoft 365 room calendars, and the passcode issued for each room TV"
     task_gate: reviewed
     wave_signoff: none
@@ -42,7 +42,7 @@ repos:
     stack: nextjs-frontend
     role: frontend
     teams: [owners]
-    visibility: private
+    visibility: public
     description: "Web portal: the day board, booking after a room is chosen, and the passcode shown on the room TV"
     task_gate: reviewed
     wave_signoff: none
