@@ -17,7 +17,7 @@ teams:
   - name: owners
     description: "Signs: design-decider, housekeeping-decider, intent-decider, release-decider"
     privacy: closed
-    members: ["kmanoj845"]
+    members: ["kmanoj845", "codemk47"]
 
 repos:
   sabha-meta:
@@ -74,3 +74,5 @@ policy:
 project_board:
   enabled: true
   name: "Sabha"
+  number: 1
+  url: https://github.com/orgs/sabha-mk/projects/1
