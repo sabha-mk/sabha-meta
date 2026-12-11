@@ -17,7 +17,7 @@ teams:
   - name: owners
     description: "Signs: design-decider, housekeeping-decider, intent-decider, release-decider"
     privacy: closed
-    members: ["kmanoj845"]
+    members: ["kmanoj845", "codemk47"]
 
 repos:
   sabha-meta:
