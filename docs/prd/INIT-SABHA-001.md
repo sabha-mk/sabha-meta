@@ -25,7 +25,7 @@ supersedes: null
 - **Depends on** the portal sign-in backlog row: only people the company names as maintainers, recognised through their company Microsoft account, can change the set or see mailbox addresses.
 - **Adjacent PRD lines changed:** none; `docs/prd/` holds no live PRD.
 - **Supersedes:** none.
-- **Open assumption:** every named room already has exactly one Exchange room mailbox (ASM-01); Dev Patel with the Microsoft 365 administrator confirms it by the PRD gate, or the room is dropped from the set.
+- **Assumption confirmed:** every named room has exactly one Exchange room mailbox (ASM-01); the PM checked with the IT admin team on 2026-12-11.
 
 ## intent
 
@@ -138,7 +138,7 @@ The room mailboxes belong to the company's own Microsoft 365; this initiative re
 
 | ASM | Assumption | Evidence | Dependent REQs | Default if false | Confirm by | Status |
 |---|---|---|---|---|---|---|
-| ASM-01 | Every named room already has exactly one Exchange room mailbox | none — a checkable fact nobody has checked | REQ-01, REQ-02 | The room is removed from the set before launch (REQ-09) or never added; the initiative pauses if no named room can be backed | Dev Patel with the company's Microsoft 365 administrator, by the prd gate | open |
+| ASM-01 | Every named room already has exactly one Exchange room mailbox | none — a checkable fact nobody has checked | REQ-01, REQ-02 | The room is removed from the set before launch (REQ-09) or never added; the initiative pauses if no named room can be backed | Dev Patel with the company's Microsoft 365 administrator, by the prd gate | confirmed — the PM checked with the IT admin team on 2026-12-11 that every named room has exactly one Exchange room mailbox |
 
 ## decisions
 
@@ -459,7 +459,8 @@ The average is 3 requirements per capability (9 over 3), so no size reason is ne
         "who": "Dev Patel with the company's Microsoft 365 administrator",
         "stage": "prd-gate"
       },
-      "status": "open"
+      "status": "confirmed",
+      "status_note": "The PM checked with the IT admin team on 2026-12-11 that every named room has exactly one Exchange room mailbox."
     }
   ],
   "decisions": [
